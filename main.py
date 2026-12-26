@@ -4,10 +4,12 @@
 import os
 from pathlib import Path
 
-ENTRY = (
-    "While you were on holiday, your neighbor watered the plastic succulent "
-    "twice, called me 'low-maintenance,' and I died just to prove her right."
-)
+# Final one-sentence entry: holiday setup, plastic succulent watered twice,
+# the 'low-maintenance' label, and the plant dying to prove her right.
+# Kept split across two string parts for readability; joined value is exact.
+ENTRY_PART_ONE = "While you were on holiday, your neighbor watered the plastic succulent "
+ENTRY_PART_TWO = "twice, called me 'low-maintenance,' and I died just to prove her right."
+ENTRY = ENTRY_PART_ONE + ENTRY_PART_TWO
 
 
 def candidate_paths():
@@ -18,9 +20,15 @@ def candidate_paths():
     yield Path("./entry.txt")
 
 
+def validate(entry: str) -> None:
+    """Check the entry stays one sentence within the length limit."""
+    assert 1 <= len(entry) <= 200, f"entry length out of range: {len(entry)}"
+    assert entry.count(".") == 1 and entry.endswith(".")
+    assert "\n" not in entry
+
+
 def main() -> None:
-    assert 1 <= len(ENTRY) <= 200, f"entry length out of range: {len(ENTRY)}"
-    assert ENTRY.count(".") == 1 and ENTRY.endswith(".")
+    validate(ENTRY)
 
     last_error = None
     for path in candidate_paths():
